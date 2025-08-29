@@ -1,0 +1,662 @@
+{
+  "name": "job search automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "6c275ada-7372-4be9-b921-b89c67e45761",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "SDE OR Data Analyst OR Data Scientist OR AI ML Engineer OR Software Engineer OR Software Developer intern OR full time in India"
+            },
+            {
+              "name": "page",
+              "value": "1"
+            },
+            {
+              "name": "nums_pages",
+              "value": "1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "ff759c734dmsh2295cd7f776581ap19b6edjsn84ee268a69ac"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        -80
+      ],
+      "id": "716ffac6-d187-44b9-a77f-8b0f111503bc",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sendTo": "padigemarun638@gmail.com,nirmalabigimalla@gmail.com",
+        "subject": "=New Job Alert 🚀 ",
+        "message": "=<p><b>Hi 🌞,</b></p>\n\n<p><b>New Jobs Found 🚀</b></p>\n\n<pre style=\"font-size:14px; line-height:1.5;\">\n\n{{ $json.emailBody }}\n</pre>\n\n<p>\n💡 Do apply — you got this! 🚀 <br>\n<i>\"Opportunities don’t happen, you create them.\" – Chris Grosser</i>\n</p>\n\n<p>-- Sent via <br> <i>n8n automation created by Arun Padigem 🚀</i></p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1568,
+        -176
+      ],
+      "id": "c2744e81-82db-41ff-b032-6df7f0776095",
+      "name": "Send a message",
+      "webhookId": "2da9a3d6-8e4a-44a9-b1d2-373211808d49",
+      "executeOnce": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "tgQWDdckokYAQZxd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -80
+      ],
+      "id": "8c246470-f71a-4cb5-aca8-d8339fd1a927",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk",
+          "mode": "list",
+          "cachedResultName": "Job Search Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "mail_sent_status",
+              "lookupValue": "unsent"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        -80
+      ],
+      "id": "6e4de691-3749-4d0d-aa49-9cd5d5de4fb8",
+      "name": "Read Unsents",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NNPdsCWQxaAfLqbg",
+          "name": "google sheets credentials arun"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk",
+          "mode": "list",
+          "cachedResultName": "Job Search Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "job_title": "={{ $json.Role }}",
+            "Company": "={{ $json.Company }}",
+            "job_publisher": "={{ $json.Company }}",
+            "job_employment_type": "={{ $json.employement_type }}",
+            "job_apply_link": "={{ $json.JobLink }}",
+            "job_salary": "={{ $json.salary }}",
+            "job_location": "={{ $json.Location }}",
+            "job_description": "={{ $json.Description }}",
+            "job_id": "={{ $json.JobID }}",
+            "UID": "={{ $json.UID }}",
+            "mail_sent_status": "={{ $json.Status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "UID",
+              "displayName": "UID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_title",
+              "displayName": "job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_description",
+              "displayName": "job_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_publisher",
+              "displayName": "job_publisher",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_employment_type",
+              "displayName": "job_employment_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_location",
+              "displayName": "job_location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_salary",
+              "displayName": "job_salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_apply_link",
+              "displayName": "job_apply_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mail_sent_status",
+              "displayName": "mail_sent_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -80
+      ],
+      "id": "da134dbd-2abf-47f7-bba8-c597037b33be",
+      "name": "add jobs in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NNPdsCWQxaAfLqbg",
+          "name": "google sheets credentials arun"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Function node - normalize jobs from API into a consistent format for Google Sheets\nreturn items.map(item => {\n  const now = Date.now();\n  const rand = Math.random().toString(36).slice(2,8);\n  const uid = `${now}-${rand}`;\n\n  const j = item.json;\n\n  return {\n    json: {\n      UID: uid,\n      JobID: j.job_id || '',\n      Company: j.employer_name || '',\n      Website: j.employer_website || '',\n      Role: j.job_title || '',\n      Location: j.job_location || '',\n      JobLink: j.job_apply_link || (j.apply_options && j.apply_options[0]?.apply_link) || '',\n      Description: j.job_description || '',\n      Status: 'unsent',\n      salary:j.job_salary ||'',\n      employement_type:j.job_employment_type\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "c4de3a1d-2ac0-461c-b599-e2a457484f76",
+      "name": "Code1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1568,
+        16
+      ],
+      "id": "d47d4e44-d76b-4036-a841-4775fe301a3e",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code1 - Build Email + Collect RowRefs (robust)\nlet rows = [];\n\n// Handle several Google Sheets output shapes\nif (items.length === 1 && Array.isArray(items[0].json)) {\n  rows = items[0].json;\n} else if (items.length === 1 && Array.isArray(items[0].json.rows)) {\n  rows = items[0].json.rows;\n} else {\n  rows = items.map(i => i.json);\n}\n\n// Filter unsent rows (adjust column name if different)\nconst unsent = rows.filter(r => {\n  const s = ((r.mail_sent_status || r.Status || r.status || '') + '').toString().toLowerCase();\n  return s === 'unsent' || s === '' || s === 'new';\n});\n\nif (!unsent || unsent.length === 0) {\n  return [{ json: { sendEmail: false } }];\n}\n\nlet emailBody = `\n  <div style=\"font-family: Arial, sans-serif; color:#333;\">\n    <h2 style=\"color:#1a73e8;\">Here are today's new job openings:</h2>\n`;\n\nconst rowRefs = [];\n\nfor (const r of unsent) {\n  const desc = (r.Description || r.job_description || 'N/A').replace(/\\r?\\n+/g,' ').trim();\n  const salary = r.Salary || r.salary || r.job_salary || 'Not Disclosed';\n\n  emailBody += `\n    <div style=\"border:1px solid #ddd; border-radius:10px; padding:15px; margin:15px 0; background:#fdfdfd; box-shadow:0 2px 5px rgba(0,0,0,0.05);\">\n      <p><b style=\"color:#444;\">Publisher:</b> ${r.job_publisher || 'N/A'}</p>\n      <p><b style=\"color:#444;\">Company:</b> ${r.Company || r.employer_name || ''}</p>\n      <p><b style=\"color:#444;\">Role:</b> <span style=\"color:#1a73e8; font-size:16px;\">${r.Role || r.job_title || ''}</span></p>\n      <p><b style=\"color:#444;\">Employment Type:</b> ${r.job_employment_type || 'N/A'}</p>\n      <p><b style=\"color:#444;\">Location:</b> ${r.Location || r.job_location || ''}</p>\n      <p><b style=\"color:#444;\">Salary:</b> ${salary}</p>\n      <p><b style=\"color:#444;\">Link:</b> <a href=\"${r.JobLink || r.job_apply_link || r.apply_link || '#'}\" style=\"color:#0b8043; text-decoration:none;\">Apply Here</a></p>\n      <p><b style=\"color:#444;\">Description:</b><br/> ${desc}</p>\n    </div>\n  `;\n\n  // prefer row number if available, otherwise UID or job_id\n  if (r.rowNumber || r.rowIndex || r._row || r.__rowNum__) {\n    rowRefs.push({ type: 'row', value: r.rowNumber || r.rowIndex || r._row || r.__rowNum__ });\n  } else if (r.UID || r.uid || r.JobID || r.job_id) {\n    rowRefs.push({ type: 'uid', value: r.UID || r.uid || r.JobID || r.job_id });\n  } else {\n    rowRefs.push({ type: 'object', value: r });\n  }\n}\n\nemailBody += \"</div>\";\n\nreturn [{ json: { sendEmail: true, emailBody, rowRefs } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        -80
+      ],
+      "id": "8ff32658-28bc-481b-bb0b-cb3dc74d8916",
+      "name": "Code (format mail body)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code2: Expand rowRefs so we can update Google Sheets later\nconst output = [];\n\nfor (const item of items) {\n  const rowRefs = item.json.rowRefs || [];\n\n  for (const r of rowRefs) {\n    output.push({\n      json: {\n        rowId: r.value,\n        \n       \n      }\n    });\n  }\n}\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        16
+      ],
+      "id": "6c0a9801-b9a7-43d9-b836-0c42b3332ebd",
+      "name": "gets the job ids"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk",
+          "mode": "list",
+          "cachedResultName": "Job Search Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t-AZ3cMQZcMqOWJjLmB2fvLow4JXV6cSfiFGnelGmpk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mail_sent_status": "sent",
+            "UID": "={{ $json.rowId }}"
+          },
+          "matchingColumns": [
+            "UID"
+          ],
+          "schema": [
+            {
+              "id": "UID",
+              "displayName": "UID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_title",
+              "displayName": "job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_description",
+              "displayName": "job_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_publisher",
+              "displayName": "job_publisher",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_employment_type",
+              "displayName": "job_employment_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_location",
+              "displayName": "job_location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_salary",
+              "displayName": "job_salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_apply_link",
+              "displayName": "job_apply_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "mail_sent_status",
+              "displayName": "mail_sent_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2016,
+        16
+      ],
+      "id": "25ba5851-1938-481b-870c-1c550f9a5245",
+      "name": "update status to sent",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NNPdsCWQxaAfLqbg",
+          "name": "google sheets credentials arun"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "isArtificialRecoveredEventItem": true
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Unsents": {
+      "main": [
+        [
+          {
+            "node": "Code (format mail body)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "add jobs in sheet": {
+      "main": [
+        [
+          {
+            "node": "Read Unsents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "add jobs in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "gets the job ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code (format mail body)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gets the job ids": {
+      "main": [
+        [
+          {
+            "node": "update status to sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "327ed239-d18f-4c32-8582-0f233899aa5a",
+  "meta": {
+    "instanceId": "112830e5a23f8d280c8eab238c572512f1adb193b9c34f93f1153390b67147cb"
+  },
+  "id": "oO1tmZ9gtpera4qc",
+  "tags": []
+}
